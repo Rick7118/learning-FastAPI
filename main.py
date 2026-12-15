@@ -42,3 +42,9 @@ def get_expense(expense_id: int):
         raise HTTPException(status_code=404, detail="Expense not found")
     return expenses[expense_id]
 
+@app.delete("/expenses/{expense_id}")
+def delete_expense(expense_id:int):
+    if expense_id < 0 or expense_id >= len(expenses):
+        raise HTTPException(status_code=404, detail="Expense not found")
+    removed = expenses.pop(expense_id)
+    return removed
