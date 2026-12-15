@@ -11,10 +11,12 @@ class Expense(BaseModel):
 def home():
     return {"message": "expense tracker is sentient"}
 
-expenses = [{"product": "condoms","price": 100},
-            {"product": "icecream","price": 150},
-            {"product": "perfume","price": 300},
-            {"product": "chocolate","price": 200},]
+expenses = [
+             {"id": 1,"product": "condoms","price": 100},
+             {"id": 2,"product": "icecream","price": 150},
+             {"id": 3,"product": "perfume","price": 300},
+             {"id": 4,"product": "chocolate","price": 200},
+            ]
 
 @app.get("/expenses")
 def get_expenses():
@@ -38,9 +40,10 @@ def total_expense():
 
 @app.get("/expenses/{expense_id}")
 def get_expense(expense_id: int):
-    if expense_id < 0 or expense_id >= len(expenses):
-        raise HTTPException(status_code=404, detail="Expense not found")
-    return expenses[expense_id]
+    for expense in expenses:
+        if expense["id"] == expense_id:
+            return expense
+    raise HTTPException(status_code = 404, detail="Expense not found")    
 
 @app.delete("/expenses/{expense_id}")
 def delete_expense(expense_id:int):
