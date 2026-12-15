@@ -1,6 +1,11 @@
 from fastapi import FastAPI
+from pydantic import BaseModel
 
 app = FastAPI()
+
+class Expense(BaseModel):
+    product: str
+    price: int
 
 @app.get("/")
 def home():
@@ -16,8 +21,8 @@ def get_expenses():
     return expenses
 
 @app.post("/expenses")
-def add_expenses(expense: dict):
-    expenses.append(expense) 
+def add_expenses(expense: Expense):
+    expenses.append(expense.model_dump()) 
     return expense
 
 
