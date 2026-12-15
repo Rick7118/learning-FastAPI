@@ -4,7 +4,7 @@ app = FastAPI()
 
 @app.get("/")
 def home():
-    return {"message": "expense tracker is sentient "}
+    return {"message": "expense tracker is sentient"}
 
 expenses = [{"product": "condoms","price": 100},
             {"product": "icecream","price": 150},
@@ -18,7 +18,7 @@ def get_expenses():
 @app.post("/expenses")
 def add_expenses(expense: dict):
     expenses.append(expense) 
-    return expenses
+    return expense
 
 
 @app.get("/expenses/average")
